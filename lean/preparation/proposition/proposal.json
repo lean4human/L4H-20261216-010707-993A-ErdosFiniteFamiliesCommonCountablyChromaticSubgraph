@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 0$ be an integer and let $G_1,\\ldots,G_n$ be simple undirected graphs",
+      "id": "finite-family",
+      "lean_fragment": "∀ (n : ℕ) (V : Fin n → Type) (G : ∀ i, SimpleGraph (V i)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $\\chi(G_i)=\\aleph_1$ for each $i$",
+      "id": "host-chromatic-cardinal",
+      "lean_fragment": "(∀ i, chromaticCardinal (G i) = Cardinal.aleph 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must there exist a simple graph $H$",
+      "id": "shared-witness",
+      "lean_fragment": "∃ (W : Type) (H : SimpleGraph W),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $\\chi(H)=\\aleph_0$",
+      "id": "countably-infinite-chromatic-cardinal",
+      "lean_fragment": "chromaticCardinal H = Cardinal.aleph0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for each $i\\in\\{1,\\ldots,n\\}$, an injective adjacency-preserving map from $H$ into $G_i$",
+      "id": "ordinary-copy-in-each-host",
+      "lean_fragment": "∀ i, SimpleGraph.IsContained H (G i)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-14dacb06fe40f24cce9f6bb7b414b3f79bf6e616",
+  "reading": {
+    "en": {
+      "contribution": "This entry formalizes the countably infinite chromatic number option in Erdős’s finite-family question. One graph is chosen for the family, and each host contains its own ordinary copy. The formulation also includes the empty family, for which the complete graph on the natural numbers supplies a witness.",
+      "credit": "Paul Erdős posed the finite-family question in 1987. Paul Erdős, András Hajnal and Saharon Shelah showed that all sufficiently long odd cycles appear in each uncountably chromatic graph, giving a common three-color subgraph for a finite nonempty family. Christian Reiher discusses the two-graph four-color question. Chris Lambie-Hanson shows how large the smallest finite subgraphs of prescribed chromatic number can be in a single host. Lajos Soukup studies the chromatic number of a graph product under the diamond principle. The Formal Conjectures authors supplied the comparison statement.",
+      "motivation": "A family of graphs can require uncountably many colors in each member even when the members have very different subgraphs. Erdős asks whether every finite family still shares a graph that can be colored with countably many colors and cannot be colored with finitely many.",
+      "statement": "Must there exist a simple graph $H$ with $\\chi(H)=\\aleph_0$ and, for each $i\\in\\{1,\\ldots,n\\}$, an injective adjacency-preserving map from $H$ into $G_i$?",
+      "title": "Common countably chromatic subgraphs of finite graph families (Erdős Problem 62)"
+    },
+    "zh": {
+      "contribution": "本条目将埃尔德什有限图族问题中恰为可数无限色数的选项写成 Lean 命题。全族共用一个见证图，每个宿主各含一份普通副本。空图族也纳入陈述，自然数上的完全图是这一边界情形的见证。",
+      "credit": "保罗·埃尔德什于 1987 年提出有限图族问题。他与安德拉什·豪伊瑙尔、萨哈龙·谢拉证明，每个不可数色数的图都包含所有充分长的奇圈，由此得到有限非空图族的公共三色子图。Christian Reiher 讨论两图的四色问题。Chris Lambie-Hanson 研究单个宿主中达到指定色数的最小有限子图可以有多大。Lajos Soukup 在钻石原则下研究图的范畴积色数。Formal Conjectures 的作者给出了供比对的形式陈述。",
+      "motivation": "同一图族的各个图都可能需要不可数种颜色，而各自包含的子图可以相差很大。Erdős 问每个有限图族能否共享一个可以用可数种颜色着色、却无法用有限种颜色着色的子图。",
+      "statement": "是否必有一个简单图 $H$，其色数 $\\chi(H)=\\aleph_0$，并且对每个 $i\\in\\{1,\\ldots,n\\}$，都存在一个从 $H$ 到 $G_i$ 的保邻接顶点单射？",
+      "title": "有限图族的公共可数无穷色子图（Erdős 第 62 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-010707-993A-ErdosFiniteFamiliesCommonCountablyChromaticSubgraph",
+  "review_scope": {
+    "boundary_cases": "n 为零时，取自然数完全图作见证。边约束使其任意着色单射，而恒等着色可行。n 为一时，可选有限高色数子图并取其顶点的可数并，在唯一宿主中取得恰为可数无限色的子图。",
+    "correspondence": {
+      "conclusion": "存在同一个色数恰为可数无限的图，对每个宿主各存在一个从该图到宿主的单射图同态。",
+      "correspondence": "先固定有限图族并核对逐宿主色数，再选择同一个简单图，最后在逐宿主包含中分别选择映射。中英文对这三个层次的陈述一致。",
+      "definitions": "宿主和见证为简单无向图。色数是最小可行颜色基数。普通子图副本等价于单射保邻接映射。",
+      "hypotheses": "n 为自然数，图族由 Fin n 索引，各宿主可有各自的顶点类型，每个宿主的色数恰为第一不可数基数。",
+      "reviewer": "site-review-td_6Bug2DfRP3cKJwjTIB-R4Skh8LPBaVhwCN4YkLeo",
+      "scope": "采用固定 Formal Conjectures 声明的 Type 0 宇宙。宿主的顶点基数未限定为第一不可数基数。重复列举宿主不改变共同包含条件，添加真空成立的空族实例也不改变全称问题的真假。",
+      "source_statement": "Er87 印刷第 224 页第 4 问问任意有限个第一不可数色数的图是否有公共子图。这里固定该句括号中的可数无限色数选项。"
+    },
+    "dependencies": "固定 Mathlib 的 SimpleGraph、Coloring、Cardinal.out 和 IsContained 提供所需语义。与固定 Formal Conjectures 色数定义的等价性由 Cardinal.mk_out 和沿颜色类型双射重标着色得出。定理 A 和其他研究引文只用于文献背景。",
+    "domains": "宿主和见证的顶点类型均为 Type 0，色数取 Cardinal.{0}。用 Fin n 索引有限族，与稿中从 1 到 n 的编号可双射对应。",
+    "nonvacuity": "第一不可数序数上的完全图必须用第一不可数基数的颜色，其有限个副本可组成任意正长度的有效宿主族。它们各自包含自然数完全图。",
+    "preparer": "site-publication-14dacb06fe40f24cce9f6bb7b414b3f79bf6e616",
+    "reviewer": "site-review-td_6Bug2DfRP3cKJwjTIB-R4Skh8LPBaVhwCN4YkLeo",
+    "source_sha256": "b713e4269b1bac0cd927ebb57098108f203ba86197cb14b94b92eceaccb57320",
+    "target_digest": "6c6e6e4a4f1c777040753212c7639f8e2ee97190174a7789af6f71500f09619d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Printed p. 224, Problem 4, the parenthetical countably infinite chromatic number in the finite-family sentence",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed this question in his 1987 article. Paul Erdős, András Hajnal and Saharon Shelah proved that every uncountably chromatic graph contains odd cycles of all sufficiently large lengths (1974, Theorem 3), giving a common subgraph of chromatic number three for any finite nonempty family. Christian Reiher discusses the two-host four-color question in Graphs of large girth, Section 3.6. Lajos Soukup gives a related countably chromatic product under the diamond principle (2026, Theorem 1.2). The Formal Conjectures authors supplied the comparison statement finite_collection_aleph0.",
+    "revision": "14dacb06fe40f24cce9f6bb7b414b3f79bf6e616",
+    "sha256": "b713e4269b1bac0cd927ebb57098108f203ba86197cb14b94b92eceaccb57320"
+  },
+  "source_digest": "b713e4269b1bac0cd927ebb57098108f203ba86197cb14b94b92eceaccb57320",
+  "sources": {
+    "README.md": {
+      "sha256": "b713e4269b1bac0cd927ebb57098108f203ba86197cb14b94b92eceaccb57320"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Erdős's finite-family question for a common subgraph of chromatic cardinal ℵ₀. -/\ndef wishpool_target_prop : Prop :=\n  let chromaticCardinal : {V : Type} → SimpleGraph V → Cardinal.{0} :=\n    fun {_} G => sInf {c : Cardinal.{0} | Nonempty (G.Coloring c.out)}\n  ∀ (n : ℕ) (V : Fin n → Type) (G : ∀ i, SimpleGraph (V i)),\n    (∀ i, chromaticCardinal (G i) = Cardinal.aleph 1) →\n      ∃ (W : Type) (H : SimpleGraph W),\n        chromaticCardinal H = Cardinal.aleph0 ∧\n          ∀ i, SimpleGraph.IsContained H (G i)\n",
+    "state": "preparing",
+    "target_digest": "6c6e6e4a4f1c777040753212c7639f8e2ee97190174a7789af6f71500f09619d"
+  },
+  "target_id": "proposition"
+}
