@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n 为零时两条全称逐图条件都因 Fin 0 为空而成立。取自然数上的完全图，恒等着色可行且任何正常着色必须单射。",
+      "clause": "finite-family",
+      "conclusion": "固定整个宿主族以后才引入公共图 H，因此见证可以随图族改变。枚举歧义或重复宿主都不改变各宿主须含 H 的要求。",
+      "definitions": "Fin n 恰有 n 个元素。SimpleGraph 的邻接关系对称且无自环，可以在每个 V i 上独立定义。",
+      "dependencies": "使用自然数和 Fin n 的有限枚举，以及 Mathlib 的依赖函数和 SimpleGraph。有限枚举无需假定任何图的顶点集合有限。",
+      "hypotheses": "有限性约束的是宿主的数量。各个 V i 可以无限，宿主色数等于第一不可数基数的条件另在箭头左侧逐个施加。",
+      "nonvacuity": "对任意正的 n，可用第一不可数序数上的完全图填满每个位置。每种正常着色需给所有顶点不同颜色，满足宿主条件。",
+      "quantifiers": "全称量化先选自然数 n，再选每个下标的顶点类型和宿主图，随后才能选择公共见证。原句的任意有限集合可如此枚举。",
+      "scope_and_credit": "对应 Erdős 1987 年第 4 问任意有限集合的原句。固定大小为二仅实例化 n，涉及可数多个宿主的前一句则是另一个量词范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "一个可数无限完全图的宿主色数只有 ℵ₀。第二不可数基数上的完全图的色数为 ℵ₂。两个实例均不满足精确的 ℵ₁ 等式。",
+      "clause": "host-chromatic-cardinal",
+      "conclusion": "该条件是存在命题的前件。宿主的色数等式判定图族是否在问题范围内，见证的较小色数由后件另行要求。",
+      "definitions": "chromaticCardinal 取可正常着色的颜色基数集合的下确界。每个基数 c 的代表类型 c.out 可用来识别该基数是否可行。",
+      "dependencies": "颜色类型的基数由 Cardinal.mk_out 给出。与任意同基数颜色类型之间的双射可复合到着色上并保持相邻顶点异色。",
+      "hypotheses": "等式要求宿主存在第一不可数基数的着色，并排除可数及所有有限色数。更大的顶点类型也可能满足此等式。",
+      "nonvacuity": "第一不可数基数上的完全图提供有效宿主。给每个顶点指定自身颜色实现上界，任意正常着色对所有异点取不同值实现下界。",
+      "quantifiers": "入口假设对每个 i 断言同一个基数等式。各图所需的着色可分别存在，无需共用着色函数或顶点编号。",
+      "scope_and_credit": "Erdős 的原句指定 ℵ₁-chromatic。Erdős、Hajnal 和 Shelah 的奇圈结果对所有不可数色数适用，因而涵盖这里的宿主。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空族仍须选出 W 和 H，取 W 为自然数，H 为完全图即可。由于没有下标，不需要定义任何射入宿主的映射。",
+      "clause": "shared-witness",
+      "conclusion": "用同一个 H 同时满足色数与逐宿主包含。若只逐图寻找 H，单宿主能找到有限高色数子图也无法让不同宿主共享其结构。",
+      "definitions": "W 是 H 的顶点类型，H 用对称无自环的邻接关系确定。将顶点沿双射重标号会同时保持邻接结构及色数。",
+      "dependencies": "SimpleGraph 和存在量词已足够表达见证。普通子图的同构类型通过单射图同态实现，共用顶点标识并非存在式的前提。",
+      "hypotheses": "所选图族先满足所有宿主的色数等式。W 没有被绑定到某个宿主的顶点类型，因此宿主顶点完全不交也属于所问情形。",
+      "nonvacuity": "当宿主都是第一不可数基数上的完全图时，自然数上的完全图可通过顶点单射射入每个宿主，这给出非空图族的实例。",
+      "quantifiers": "W 与 H 的两个存在量词在宿主族之后、逐宿主包含之前。每个给定图族只需给出一个供所有下标使用的 H。",
+      "scope_and_credit": "Erdős 的 common subgraph 要求各图所含副本同构于同一个 H。Lambie-Hanson 的单宿主构造允许宿主随预先指定的有限障碍改变。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "一个充分长的奇圈色数恰为三，虽能用可数颜色着色，仍未达到这里的等式。自然数上的完全图达到等式。",
+      "clause": "countably-infinite-chromatic-cardinal",
+      "conclusion": "精确的 ℵ₀ 等式同时给出可数着色上界与任意有限着色的排除。单色图和不可数完全图分别说明两个方向各自不可省。",
+      "definitions": "可行颜色基数集合含有顶点类型的基数，因为用各顶点本身作颜色是合法的。基数良序使这个非空集合的下确界取到最小值。",
+      "dependencies": "Cardinal.aleph0 表示首个无限基数，Cardinal.aleph 1 表示其后的首个不可数基数。不会把无有限着色的各种基数合并成一个值。",
+      "hypotheses": "宿主的第一不可数色数只约束给定输入。见证的色数等式需要对 H 本身核对，不能仅由 H 包含在宿主及宿主为 ℵ₁ 色推出。",
+      "nonvacuity": "即使不含无限团，把各阶有限完全图作可数不交并也得到恰为 ℵ₀ 色的图。分量的有限色数无界，而自然数足以着色。",
+      "quantifiers": "基数等式施加在外层已经选定的同一个见证上，其含义结合可数着色的存在和对每一个有限色集的排除。",
+      "scope_and_credit": "等式对应 Er87 有限族句括号内的 ℵ₀-chromatic。EHS 定理 3 的公共奇圈由有限多个门槛取最大值得到，只提供精确的三色结果。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "三顶点路径可以单射保边地放入三角形，因而存在普通副本。路径两端在三角形中相邻，说明这里不要求保留非邻接。",
+      "clause": "ordinary-copy-in-each-host",
+      "conclusion": "每个 G i 各含一份同构于 H 的普通子图。反过来，普通子图的同构与到宿主的包含映射复合，便给出所需的 Copy。",
+      "definitions": "IsContained H (G i) 展开为 Nonempty (Copy H (G i))。Copy 是顶点单射图同态，沿单射搬运 H 的边给出普通子图。",
+      "dependencies": "固定 Mathlib 的 Copy.lean 给出 Copy 和 IsContained。范畴积投影虽保边，却可把共享一个坐标的两个顶点合并，所以色数结论本身不提供 Copy。",
+      "hypotheses": "图同态保持每一条 H 的边，宿主允许在像中有额外边。单射同时保证不同的 H 顶点不会在一个副本中合并。",
+      "nonvacuity": "两个顶点不交的第一不可数完全图各自含有自然数完全图的副本。选取各自的顶点单射即可，无需两个宿主分享任何顶点。",
+      "quantifiers": "逐宿主的全称量词含有一个 IsContained 命题，该命题内部存在一份 Copy，因而映射可在选定 H 之后随宿主下标独立选择。",
+      "scope_and_credit": "普通子图关系对应 Er87 原句和 Formal Conjectures 的包含记号。Soukup 定理 1.2 计算互补图的范畴积色数，未提供逐坐标单射的见证。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "db0c113f2448336f26e08f55afff57fbb520ad03319f7fe31804d066e10ee9a8",
+  "repository": "lean4human/L4H-20261216-010707-993A-ErdosFiniteFamiliesCommonCountablyChromaticSubgraph",
+  "reviewer_operation": "site-review-td_6Bug2DfRP3cKJwjTIB-R4Skh8LPBaVhwCN4YkLeo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Er87 第 224 页第 4 问有限族句包含任意有限族、宿主的 ℵ₁ 色数、同一个公共子图、以及括号内见证的 ℵ₀ 色数。五个子句覆盖这些要求和普通子图的含义。对有限集合编号只改变表示，重复宿主可删去重复项并在重复位置重用副本。Fin 0 的空族实例由自然数完全图见证。Lean 用各宿主的独立顶点类型与 Copy 保存普通子图语义。颜色基数的代表和沿双射重标颜色使本目标与固定 Formal Conjectures 声明的色数定义等价。同问中的两图情形、相邻的四色选项和可数族两两无公共四色子图的问题各有自己的量词或色数。",
+  "source_digest": "b713e4269b1bac0cd927ebb57098108f203ba86197cb14b94b92eceaccb57320",
+  "target_id": "proposition"
+}
