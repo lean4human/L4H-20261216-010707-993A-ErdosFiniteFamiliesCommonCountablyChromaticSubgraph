@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-010707-993A-ErdosFiniteFamiliesCommonCountablyChromaticSubgraph",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "6c6e6e4a4f1c777040753212c7639f8e2ee97190174a7789af6f71500f09619d",
+      "source": {
+        "revision": "ff417ddddcdf8ddd7a46b64dd02a414eeddd84ec",
+        "path": "README.md",
+        "sha256": "10055ad275ad80e1e0b08f4831ea466f5ac2d5187218e8e903424e1a41ae4c80",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 224, Problem 4, the parenthetical countably infinite chromatic number in the finite-family sentence",
+        "prior_credit": "Paul Erdős posed this question in his 1987 article. Paul Erdős, András Hajnal and Saharon Shelah proved that every uncountably chromatic graph contains odd cycles of all sufficiently large lengths (1974, Theorem 3), giving a common subgraph of chromatic number three for any finite nonempty family. Christian Reiher discusses the two-host four-color question in Graphs of large girth, Section 3.6. Lajos Soukup gives a related countably chromatic product under the diamond principle (2026, Theorem 1.2). The Formal Conjectures authors supplied the comparison statement finite_collection_aleph0."
+      },
+      "reading": {
+        "en": {
+          "statement": "Must there exist a simple graph $H$ with $\\chi(H)=\\aleph_0$ and, for each $i\\in\\{1,\\ldots,n\\}$, an injective adjacency-preserving map from $H$ into $G_i$?",
+          "title": "Common countably chromatic subgraphs of finite graph families (Erdős Problem 62)",
+          "value": "This question asks whether finitely many graphs of uncountable chromatic number must share a single subgraph that admits a countable coloring and requires infinitely many colors."
+        },
+        "zh": {
+          "statement": "是否必有一个简单图 $H$，其色数 $\\chi(H)=\\aleph_0$，并且对每个 $i\\in\\{1,\\ldots,n\\}$，都存在一个从 $H$ 到 $G_i$ 的保邻接顶点单射？",
+          "title": "有限图族的公共可数无穷色子图（Erdős 第 62 题）",
+          "value": "本题研究有限个不可数色数的图能否共享一个子图，使它可以用可数无穷种颜色正常着色，且每种有限色数都不够。"
+        }
+      }
+    }
+  }
 }
